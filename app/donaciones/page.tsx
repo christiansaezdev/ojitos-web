@@ -4,6 +4,16 @@ import { motion } from 'framer-motion';
 import { FaHandHoldingHeart, FaCreditCard, FaUniversity } from 'react-icons/fa';
 import { SiMercadopago } from 'react-icons/si';
 
+const MERCADOPAGO_DONATION_URL = 'https://link.mercadopago.cl/ongojitosdeluz';
+const SUBSCRIPTION_BASE_URL = 'https://www.mercadopago.cl/subscriptions/checkout?preapproval_plan_id=';
+// Planes mensuales de la cuenta de Mercado Pago de la ONG. "Otro monto" usa el plan "Socio", sin monto fijo.
+const MONTHLY_PLANS = [
+    { label: '$2.000', planId: '47d4ae40db924b8c958287e8436fd77f' },
+    { label: '$5.000', planId: '9e09acf1c8cb4e9d8661f3cdd64b68cf' },
+    { label: '$10.000', planId: 'afcdeed5ecc0496d93f50dc0abde25bb' },
+    { label: 'Otro monto', planId: '7a946b3b88f641cf8964bf73ae6b2f91' },
+];
+
 export default function DonationsPage() {
     const fadeInUp = {
         initial: { opacity: 0, y: 20 },
@@ -93,9 +103,9 @@ export default function DonationsPage() {
                             <h3 className="text-2xl font-bold text-[var(--primary-purple)]">Transferencia Bancaria</h3>
                         </div>
                         <div className="space-y-2 text-[var(--text-secondary)]">
-                            <p><strong>Banco:</strong> BancoEstado</p>
-                            <p><strong>Tipo de Cuenta:</strong> Chequera Electrónica</p>
-                            <p><strong>Número de Cuenta:</strong> 44470252003</p>
+                            <p><strong>Banco:</strong> Mercado Pago</p>
+                            <p><strong>Tipo de Cuenta:</strong> Cuenta Vista</p>
+                            <p><strong>Número de Cuenta:</strong> 1023754381</p>
                             <p><strong>RUT:</strong> 65.241.765-5</p>
                             <p><strong>Nombre:</strong> Organización No Gubernamental de Desarrollo CEA Ojitos de Luz Longaví</p>
                             <p><strong>Correo:</strong> ojitosdeluzong@gmail.com</p>
@@ -104,12 +114,34 @@ export default function DonationsPage() {
 
                     {/* Mercado Pago & Continuity */}
                     <motion.div {...fadeInUp} className="flex flex-col justify-center space-y-6">
-                        <div className="bg-gray-50 border-2 border-gray-200 p-6 rounded-[var(--radius-md)] flex flex-col items-center text-center opacity-70">
-                            <h4 className="font-bold text-gray-400 mb-2 text-lg flex items-center gap-2">
+                        <div className="bg-purple-50 border-2 border-[var(--primary-purple)] p-6 rounded-[var(--radius-md)] flex flex-col items-center text-center">
+                            <h4 className="font-bold text-[var(--primary-purple)] mb-2 text-lg flex items-center gap-2">
                                 <SiMercadopago className="text-3xl" /> Mercado Pago
                             </h4>
-                            <span className="text-xs font-semibold uppercase tracking-widest bg-gray-200 text-gray-500 px-3 py-1 rounded-full">Próximamente</span>
-                            <p className="text-sm text-gray-400 mt-2">Tarjetas de crédito y débito.</p>
+                            <p className="text-sm text-[var(--text-secondary)] mb-4">Dona en línea de forma segura a través de Mercado Pago.</p>
+                            <div className="w-full space-y-3">
+                                <a href={MERCADOPAGO_DONATION_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full">
+                                    Donar ahora
+                                </a>
+                                <div className="pt-3">
+                                    <h5 className="font-bold text-[var(--primary-purple)]">Hazte socio mensual</h5>
+                                    <p className="text-sm text-[var(--text-secondary)] mb-3">Elige tu aporte. Se cobra automáticamente cada mes.</p>
+                                    <div className="grid grid-cols-2 gap-3">
+                                        {MONTHLY_PLANS.map(({ label, planId }) => (
+                                            <a
+                                                key={planId}
+                                                href={`${SUBSCRIPTION_BASE_URL}${planId}`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                aria-label={`Hacerme socio mensual: ${label}`}
+                                                className="btn btn-outline"
+                                            >
+                                                {label}
+                                            </a>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <div className="bg-yellow-50 p-6 rounded-[var(--radius-md)] border border-yellow-200">
